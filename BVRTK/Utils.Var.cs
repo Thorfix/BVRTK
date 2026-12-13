@@ -178,7 +178,7 @@ public partial class Utils
         list.Insert(newIndex, item);
         return (TDic)dictionary.SetItem(key, [.. list]);
     }
-    
+
     public static TDic RenameKeyInDictionary<TDic, TKey, TVal>(
         TDic dictionary, TKey oldKey, TKey newKey
     ) where TDic : IImmutableDictionary<TKey, TVal>
@@ -187,7 +187,7 @@ public partial class Utils
         if (item == null) return dictionary;
         return (TDic)dictionary.Remove(oldKey).Add(newKey, item);
     }
-    
+
     #endregion
 
     #region Immutable Sorted String Keyed Array Dictionary
@@ -207,7 +207,7 @@ public partial class Utils
     /// <returns></returns>
     public static ImmutableSortedDictionary<string, TVal> ReserializeSortedDictionary<TVal>(ImmutableSortedDictionary<string, TVal> dictionary, char divider = '|')
     {
-        return ReserializeList([.. dictionary], divider).ToImmutableSortedDictionary();
+        return ReserializeList([.. dictionary], divider).ToImmutableSortedDictionary(StringComparer.OrdinalIgnoreCase);
     }
 
     private static List<KeyValuePair<string, TVal>> ReserializeList<TVal>(List<KeyValuePair<string, TVal>> list, char divider = '|')
@@ -229,7 +229,7 @@ public partial class Utils
     public static ImmutableSortedDictionary<string, TVal> RearrangeSortedDictionary<TVal>(ImmutableSortedDictionary<string, TVal> dictionary, string key, int move, char divider = '|')
     {
         var list = dictionary.ToList();
-        var index = list.FindIndex(kvp=>kvp.Key.Equals(key));
+        var index = list.FindIndex(kvp => kvp.Key.Equals(key));
         if (index < 0) return dictionary;
 
         var destination = index + move;
@@ -239,9 +239,9 @@ public partial class Utils
         var item = list[index];
         list.RemoveAt(index);
         list.Insert(destination, item);
-        
-        return ReserializeList(list, divider).ToImmutableSortedDictionary();
+
+        return ReserializeList(list, divider).ToImmutableSortedDictionary(StringComparer.OrdinalIgnoreCase);
     }
-    
+
     #endregion
 }

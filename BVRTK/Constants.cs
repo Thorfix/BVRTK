@@ -6,7 +6,8 @@ namespace BVRTK;
 
 public static class Constants
 {
-    public const string SystemApplicationKey = "steam.app.4231070";
+    public const uint SteamAppId = 4231070;
+    public static readonly string SystemApplicationKey = $"steam.app.${SteamAppId}";
     public const string SystemDefaultLanguage = "en-US";
 
     public static class Url

@@ -1,8 +1,12 @@
 ﻿using System.Globalization;
 using System.Runtime.InteropServices;
 using BVRTK.Components.KeyboardSimulator;
+using BVRTK.Components.Steam;
 using BVRTK.Data;
 using EasyOpenVR;
+using Serilog;
+using Steamworks;
+// using Steamworks;
 using Valve.VR;
 
 namespace BVRTK;
@@ -199,8 +203,32 @@ class Program
         try
         {
             // Initialization complete, so here we wait until the application should exit, that is, when the global cancellation token is canceled.
-            Console.WriteLine("Will await termination!");
-            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+            Console.WriteLine("Running infrequent timer for background updates.");
+            
+            #region Steam
+
+            var steamOk = SteamComponent.Init();
+            if (steamOk)
+            {
+                // TODO: Just to check so the connection works, remove later.
+                Console.WriteLine("Steam: {0} ({1}), AppID {2}, LoggedOn {3}",
+                    SteamFriends.GetPersonaName(),
+                    SteamUser.GetSteamID(),
+                    SteamUtils.GetAppID(),
+                    SteamUser.BLoggedOn()
+                );
+            }
+            
+            #endregion
+            using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+            while (await timer.WaitForNextTickAsync(cancellationToken))
+            {
+                if(!cancellationToken.IsCancellationRequested)
+                {
+                    SteamComponent.RunCallbacks();
+                }
+            }
+            
         }
         catch (OperationCanceledException)
         {
@@ -210,6 +238,7 @@ class Program
         {
             Console.WriteLine("Termination in progress!");
             Settings.WriteToDisk();
+            SteamComponent.Shutdown();
             await Services.Server.Stop();
             await Task.WhenAll(guiTask, vrTask); // We wait for loops and workers to finish before shutting down the SteamVR API connection.
             Console.WriteLine("Winddown complete, terminating!");

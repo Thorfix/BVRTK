@@ -30,10 +30,9 @@
         <PackageReference Include="Hexa.NET.ImGui.Widgets" Version="1.2.18"/>
         <PackageReference Include="Hexa.NET.OpenGL3" Version="1.1.0"/>
         <PackageReference Include="Hexa.NET.StbImage" Version="1.0.2"/>
-        <PackageReference Include="Serilog" Version="4.4.0" />
-        <PackageReference Include="SharpHook" Version="8.0.1" />
-        <PackageReference Include="Steamworks.NET" Version="2024.8.0"/>
-        <PackageReference Include="SuperSocket.WebSocket.Server" Version="2.1.0"/>
+        <PackageReference Include="Serilog" Version="4.4.2"/>
+        <PackageReference Include="SharpHook" Version="8.0.3"/>
+        <PackageReference Include="Steamworks.NET.AnyCPU" Version="2026.165.3" />
     </ItemGroup>
 
     <ItemGroup>
@@ -51,22 +50,22 @@
             <LastGenOutput>JsonRpcErrors.Designer.cs</LastGenOutput>
         </EmbeddedResource>
         <EmbeddedResource Update="Resources\GuiSidebarPrompts.resx">
-          <Generator>ResXFileCodeGenerator</Generator>
-          <LastGenOutput>GuiSidebarPrompts.Designer.cs</LastGenOutput>
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>GuiSidebarPrompts.Designer.cs</LastGenOutput>
         </EmbeddedResource>
         <EmbeddedResource Update="Resources\HardwareInputPrompts.resx">
-          <Generator>ResXFileCodeGenerator</Generator>
-          <LastGenOutput>HardwareInputPrompts.Designer.cs</LastGenOutput>
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>HardwareInputPrompts.Designer.cs</LastGenOutput>
         </EmbeddedResource>
         <EmbeddedResource Update="Resources\GeneralPrompts.resx">
-          <Generator>ResXFileCodeGenerator</Generator>
-          <LastGenOutput>GeneralPrompts.Designer.cs</LastGenOutput>
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>GeneralPrompts.Designer.cs</LastGenOutput>
         </EmbeddedResource>
         <EmbeddedResource Update="Resources\JsonRpcErrors.sv.resx">
-          <DependentUpon>JsonRpcErrors.resx</DependentUpon>
+            <DependentUpon>JsonRpcErrors.resx</DependentUpon>
         </EmbeddedResource>
         <EmbeddedResource Update="Resources\Methods.sv.resx">
-          <DependentUpon>Methods.resx</DependentUpon>
+            <DependentUpon>Methods.resx</DependentUpon>
         </EmbeddedResource>
     </ItemGroup>
 
@@ -92,72 +91,78 @@
             <DependentUpon>HardwareInputPrompts.resx</DependentUpon>
         </Compile>
         <Compile Update="Resources\GuiSidebarPrompts.Designer.cs">
-          <DesignTime>True</DesignTime>
-          <AutoGen>True</AutoGen>
-          <DependentUpon>GuiSidebarPrompts.resx</DependentUpon>
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>GuiSidebarPrompts.resx</DependentUpon>
         </Compile>
         <Compile Update="Resources\HardwareInputPrompts.Designer.cs">
-          <DesignTime>True</DesignTime>
-          <AutoGen>True</AutoGen>
-          <DependentUpon>HardwareInputPrompts.resx</DependentUpon>
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>HardwareInputPrompts.resx</DependentUpon>
         </Compile>
         <Compile Update="Resources\GeneralPrompts.Designer.cs">
-          <DesignTime>True</DesignTime>
-          <AutoGen>True</AutoGen>
-          <DependentUpon>GeneralPrompts.resx</DependentUpon>
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>GeneralPrompts.resx</DependentUpon>
         </Compile>
     </ItemGroup>
 
     <ItemGroup>
         <None Update="Resources\Fonts\AtkinsonHyperlegible-Bold.ttf">
-          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
         <None Update="Resources\Fonts\AtkinsonHyperlegible-BoldItalic.ttf">
-          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
         <None Update="Resources\Fonts\AtkinsonHyperlegible-Italic.ttf">
-          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
         <None Update="Resources\Fonts\AtkinsonHyperlegible-Regular.ttf">
-          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
         <None Update="Build\version.txt">
-          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
         <None Update="_steamvr\software.boll.bvrtk.bindings.knuckles.json">
-          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
         <None Update="Resources\Media\bvrtk.logo.png">
-          <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Never</CopyToOutputDirectory>
         </None>
         <None Update="Resources\Media\bvrtk.logo.nobg.png">
-          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
         <None Update="Resources\Media\bvrtk.thumbnail.64.png">
-          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
         <None Update="Resources\Media\bvrtk.thumbnail.64.nobg.png">
-          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
         <None Update="Resources\Media\bvrtk.thumbnail.128.png">
-          <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Never</CopyToOutputDirectory>
         </None>
         <None Update="Resources\Media\bvrtk.thumbnail.128.nobg.png">
-          <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Never</CopyToOutputDirectory>
         </None>
         <None Update="Resources\Media\bvrtk.thumbnail.256.png">
-          <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Never</CopyToOutputDirectory>
         </None>
         <None Update="Resources\Media\bvrtk.thumbnail.256.nobg.png">
-          <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Never</CopyToOutputDirectory>
         </None>
         <None Update="_steamvr\software.boll.bvrtk.bindings.frame_controller.json">
-          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
     </ItemGroup>
-    
+
+    <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+        <None Update="steam_appid.txt">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
     <Target Name="GenerateVersionFile" BeforeTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true'">
-        <Exec Command="bash ./Build/version.sh" ContinueOnError="false" />
+        <Exec Command="bash ./Build/version.sh" ContinueOnError="false"/>
     </Target>
 
 </Project>
