@@ -50,10 +50,18 @@ public sealed class WebsocketServer : AbstractServer
         }
 
         // Start
+        // Build() is disabled as SuperSocket broke AOT builds, so there is no server to start for now.
         _server = null; // Build(_port, _ip);
-        _server.Options.MaxPackageLength = 100 * 1024 * 1024;
+        if (_server == null)
+        {
+            OnServerError("The WebSocket server is not available in this build.");
+            OnStatusChanged(ServerStatus.Error, 0, _port);
+            return;
+        }
+
         try
         {
+            _server.Options.MaxPackageLength = 100 * 1024 * 1024;
             await _server.StartAsync();
             OnStatusChanged(_server.State == ServerState.Started ? ServerStatus.Connected : ServerStatus.Error, 0, _port);
         }
@@ -65,7 +73,7 @@ public sealed class WebsocketServer : AbstractServer
 
     public override async Task Stop()
     {
-        if (_server is { State: not ServerState.Stopping or not ServerState.Stopped })
+        if (_server is { State: not ServerState.Stopping and not ServerState.Stopped })
         {
             foreach (var sessionPair in _sessions)
             {
