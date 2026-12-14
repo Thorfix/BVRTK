@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 using BVRTK.Components.Server.Request;
@@ -85,29 +86,45 @@ public static class JsonHandler
         }
         catch (Exception ex)
         {
-            const EJsonRpcErrorCode errorCode = EJsonRpcErrorCode.FailedSerialization;
-            var errorMessage = ErrorBuilder.GetErrorMessage(errorCode);
-            
-            // The below matches JsonRpcResponse with JsonRpcError, what ErrorBuilder.BuildWithException() would output.
-            message = $$"""
-                        {
-                            "jsonrpc":"2.0",
-                            "error":{
-                                "code":{{errorCode}},
-                                "message":"{{errorMessage}}"
-                                "data":{
-                                    "requestMethod":"{{Enum.GetName(EJsonRpcMethod.Unknown)}}",
-                                    "exceptionMessage":"{{ex.Message}}",
-                                    "exceptionType":"{{ex.GetType().Name}}",
-                                    "exceptionSource":"{{ex.Source}}",
-                                    "exceptionStackTrace":"{{ErrorBuilder.GetLocalStackTrace(ex.StackTrace)}}"
-                                }
-                            } 
-                        }
-                        """;
+            message = BuildSerializationErrorMessage(ex);
         }
 
         return message;
+    }
+
+    /// <summary>
+    /// Builds the JSON error message returned when a response could not be serialized.
+    /// </summary>
+    public static string BuildSerializationErrorMessage(Exception ex)
+    {
+        const EJsonRpcErrorCode errorCode = EJsonRpcErrorCode.FailedSerialization;
+        var errorMessage = ErrorBuilder.GetErrorMessage(errorCode);
+
+        // The below matches JsonRpcResponse with JsonRpcError, what ErrorBuilder.BuildWithException() would output.
+        // It is written with a JSON writer so that exception text is escaped and the output is always valid JSON.
+        using var stream = new MemoryStream();
+        using (var writer = new Utf8JsonWriter(stream))
+        {
+            writer.WriteStartObject();
+            writer.WriteString("jsonrpc", "2.0");
+            writer.WriteStartObject("error");
+            writer.WriteNumber("code", (int)errorCode);
+            writer.WriteString("message", errorMessage);
+            writer.WriteStartObject("data");
+            writer.WriteString("requestMethod", Enum.GetName(EJsonRpcMethod.Unknown));
+            writer.WriteString("exceptionMessage", ex.Message);
+            writer.WriteString("exceptionType", ex.GetType().Name);
+            writer.WriteString("exceptionSource", ex.Source);
+            writer.WriteStartArray("exceptionStackTrace");
+            foreach (var row in ErrorBuilder.GetLocalStackTrace(ex.StackTrace)) writer.WriteStringValue(row);
+            writer.WriteEndArray();
+            writer.WriteEndObject();
+            writer.WriteEndObject();
+            writer.WriteNull("id");
+            writer.WriteEndObject();
+        }
+
+        return Encoding.UTF8.GetString(stream.ToArray());
     }
 
     public static JsonRpcResultParams<T> DecodeParams<T>(JsonElement? jsonElement, JsonTypeInfo<T> jsonTypeInfo) where T : class, new()
